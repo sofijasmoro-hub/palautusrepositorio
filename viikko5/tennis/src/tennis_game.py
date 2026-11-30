@@ -12,7 +12,7 @@ class TennisGame:
         self.player2_points = 0
 
     def won_point(self, player_name):
-        if player_name == self.player1_name:
+        if player_name == "player1":
             self.player1_points += 1
         else:
             self.player2_points += 1
@@ -43,8 +43,8 @@ class TennisGame:
 
     def _leading_player(self):
         if self.player1_points > self.player2_points:
-            return self.player1_name
-        return self.player2_name
+            return "player1"
+        return "player2"
 
     def _point_difference(self):
         return abs(self.player1_points - self.player2_points)
