@@ -1,6 +1,6 @@
 from statistics import Statistics
 from player_reader import PlayerReader
-from matchers import And, HasAtLeast, PlaysIn, Or
+from query_builder import QueryBuilder
 
 
 def main():
@@ -8,16 +8,17 @@ def main():
     reader = PlayerReader(url)
     stats = Statistics(reader)
 
-    print("Vähintään 45 maalia tai 70 syöttöä:")
-    for player in stats.matches(Or(HasAtLeast(45, "goals"), HasAtLeast(70, "assists"))):
-        print(player)
+    query = QueryBuilder()
+    print("Kaikki:", len(stats.matches(query.build())))
 
-    print()
-    print("Vähintään 70 pistettä ja COL, FLA tai BOS:")
-    matcher = And(
-        HasAtLeast(70, "points"),
-        Or(PlaysIn("COL"), PlaysIn("FLA"), PlaysIn("BOS"))
+    matcher = (
+        query
+        .plays_in("NYR")
+        .has_at_least(10, "goals")
+        .has_fewer_than(20, "goals")
+        .build()
     )
+
     for player in stats.matches(matcher):
         print(player)
 
