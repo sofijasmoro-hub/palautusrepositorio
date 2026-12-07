@@ -1,6 +1,6 @@
 from statistics import Statistics
 from player_reader import PlayerReader
-from matchers import And, HasAtLeast, PlaysIn, All, Not, HasFewerThan
+from matchers import And, HasAtLeast, PlaysIn, Or
 
 
 def main():
@@ -8,17 +8,18 @@ def main():
     reader = PlayerReader(url)
     stats = Statistics(reader)
 
-    print("Not(HasAtLeast(2, goals)) ja NYR:")
-    for player in stats.matches(And(Not(HasAtLeast(2, "goals")), PlaysIn("NYR"))):
+    print("Vähintään 45 maalia tai 70 syöttöä:")
+    for player in stats.matches(Or(HasAtLeast(45, "goals"), HasAtLeast(70, "assists"))):
         print(player)
 
     print()
-    print("HasFewerThan(2, goals) ja NYR:")
-    for player in stats.matches(And(HasFewerThan(2, "goals"), PlaysIn("NYR"))):
+    print("Vähintään 70 pistettä ja COL, FLA tai BOS:")
+    matcher = And(
+        HasAtLeast(70, "points"),
+        Or(PlaysIn("COL"), PlaysIn("FLA"), PlaysIn("BOS"))
+    )
+    for player in stats.matches(matcher):
         print(player)
-
-    print()
-    print("All:", len(stats.matches(All())))
 
 
 if __name__ == "__main__":
