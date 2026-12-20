@@ -1,0 +1,3 @@
+- This is a uv project. Run code with uv run.
+- Reuse the existing code as much as possible. Do not reimplement the game logic.
+- Do not use port 5000 (reserved on Mac). Use port 5001.
