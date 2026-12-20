@@ -181,9 +181,9 @@ def pelaa():
         )
         state["last_result"] = result
 
-        if referee.ekan_pisteet >= VOITTOIHIN:
+        if referee.ekan_pisteet >= 3 and referee.ekan_pisteet - referee.tokan_pisteet >= 2:
             state["winner"] = "Pelaaja 1"
-        elif referee.tokan_pisteet >= VOITTOIHIN:
+        elif referee.tokan_pisteet >= 3 and referee.tokan_pisteet - referee.ekan_pisteet >= 2:
             state["winner"] = "Pelaaja 2" if state["mode"] == "a" else "Tietokone"
 
     return redirect(url_for("etusivu"))
