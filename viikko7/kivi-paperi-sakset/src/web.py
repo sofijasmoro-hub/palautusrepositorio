@@ -96,8 +96,8 @@ SIVU = """
 
     {% if state.last_result %}<p class="notice">{{ state.last_result }}</p>{% endif %}
     {% if state.history %}
-      <h2>Viimeisimmät kierrokset</h2>
-      <ol>{% for item in state.history[-8:]|reverse %}<li>{{ item }}</li>{% endfor %}</ol>
+      <h2>Kierrosten historia</h2>
+      <ol>{% for item in state.history|reverse %}<li>{{ item }}</li>{% endfor %}</ol>
     {% endif %}
   {% else %}
     <p class="muted">Valitse pelimuoto ja aloita uusi peli.</p>
