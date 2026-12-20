@@ -11,7 +11,8 @@ from kivi_paperi_sakset import SALLITUT_SIIRROT
 from pelitehdas import luo_peli
 from tuomari import Tuomari
 
-VOITTOIHIN = 5
+VOITTOIHIN = 3
+VOITTOJOHTO = 2
 SIIRTOJEN_NIMET = {"k": "Kivi", "p": "Paperi", "s": "Sakset"}
 PELIMUODOT = {
     "a": "Ihminen vastaan ihminen",
@@ -54,7 +55,7 @@ SIVU = """
 <body>
 <main>
   <h1>✊ Kivi, paperi, sakset</h1>
-  <p class="muted">Ottelu päättyy, kun jompikumpi saavuttaa {{ goal }} voittoa.</p>
+  <p class="muted">Ottelu päättyy, kun pelaajalla on vähintään {{ goal }} voittoa ja {{ lead }} voiton johto.</p>
 
   <form method="post" action="{{ url_for('uusi_peli') }}">
     <label for="mode">Pelimuoto</label>
@@ -121,6 +122,7 @@ def etusivu():
         modes=PELIMUODOT,
         moves=SIIRTOJEN_NIMET,
         goal=VOITTOIHIN,
+        lead=VOITTOJOHTO,
     )
 
 
@@ -181,9 +183,11 @@ def pelaa():
         )
         state["last_result"] = result
 
-        if referee.ekan_pisteet >= 3 and referee.ekan_pisteet - referee.tokan_pisteet >= 2:
+        if (referee.ekan_pisteet >= VOITTOIHIN
+                and referee.ekan_pisteet - referee.tokan_pisteet >= VOITTOJOHTO):
             state["winner"] = "Pelaaja 1"
-        elif referee.tokan_pisteet >= 3 and referee.tokan_pisteet - referee.ekan_pisteet >= 2:
+        elif (referee.tokan_pisteet >= VOITTOIHIN
+                and referee.tokan_pisteet - referee.ekan_pisteet >= VOITTOJOHTO):
             state["winner"] = "Pelaaja 2" if state["mode"] == "a" else "Tietokone"
 
     return redirect(url_for("etusivu"))

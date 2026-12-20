@@ -42,6 +42,9 @@ class FlaskGameLibrary:
     def page_should_contain_text(self, expected):
         assert expected in self.page, f"Sivulta ei löytynyt tekstiä: {expected}"
 
+    def game_should_still_be_active(self):
+        assert 'name="first_move"' in self.page, "Ottelu ei enää hyväksy siirtoja"
+
     def history_should_have_rounds(self, expected_count):
         parser = _ListItemCounter()
         parser.feed(self.page)
